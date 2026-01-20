@@ -1,0 +1,35 @@
+{
+  "box_step1": [
+    {
+      "start_sec": 0.8,
+      "end_sec": 4.6,
+      "fps": 30.0,
+      "start_frame": 24,
+      "end_frame": 138,
+      "action": "box_step",
+      "quality": "good"
+    }
+  ],
+  "box_step_bad1": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 6.0,
+      "fps": 30.0,
+      "start_frame": 0,
+      "end_frame": 180,
+      "action": "box_step",
+      "quality": "bad"
+    }
+  ],
+  "box_step_mid1": [
+    {
+      "start_sec": 0.0,
+      "end_sec": 8.0,
+      "fps": 30.0,
+      "start_frame": 0,
+      "end_frame": 240,
+      "action": "box_step",
+      "quality": "mid"
+    }
+  ]
+}

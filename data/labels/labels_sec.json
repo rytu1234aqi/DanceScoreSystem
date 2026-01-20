@@ -1,0 +1,11 @@
+{
+  "box_step1": [
+    { "start_sec": 0.80, "end_sec": 4.60, "action": "box_step", "quality": "good" }
+  ],
+  "box_step_bad1": [
+    { "start_sec": 0, "end_sec": 6, "action": "box_step", "quality": "bad" }
+  ],
+  "box_step_mid1": [
+    { "start_sec": 0, "end_sec": 8, "action": "box_step", "quality": "mid" }
+  ]
+}

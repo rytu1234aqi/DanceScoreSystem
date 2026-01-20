@@ -1,0 +1,29 @@
+{
+  "video_id": "test01",
+  "fps": 30.0,
+  "window": 64,
+  "stride": 16,
+  "action_thr": 0.6,
+  "smooth_k": 3,
+  "n_windows": 9,
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 192,
+      "start_sec": 0.0,
+      "end_sec": 6.4,
+      "mean_p_action": 0.9978878498077393,
+      "n_windows": 9,
+      "win_i": 0,
+      "win_j": 8,
+      "quality_probs": {
+        "bad": 0.002782244235277176,
+        "mid": 0.8024983406066895,
+        "good": 0.19471946358680725
+      },
+      "quality_pred": "mid",
+      "quality_score": 77.85123443603516
+    }
+  ],
+  "overall_score": 77.85123443603516
+}
