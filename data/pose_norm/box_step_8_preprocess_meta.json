@@ -1,0 +1,13 @@
+{
+  "conf_thr": 0.2,
+  "min_scale": 30.0,
+  "smooth_k": 1,
+  "do_interp": true,
+  "T": 733,
+  "scale_mean": 105.85446166992188,
+  "scale_min": 81.19651794433594,
+  "scale_max": 137.51434326171875,
+  "fps": 25.0,
+  "width": 1280,
+  "height": 720
+}

@@ -35,11 +35,13 @@ class MultiScoreInferencer:
     def __init__(self, 
                  model_path: str, 
                  device: str = "cpu",
-                 window: int = 64,
+                 window: int = 160,
+                 downsample: int = 2,
                  num_scores: int = 10,
                  yolo_model: str = "yolov8n-pose.pt"):
         self.device = device
         self.window = window
+        self.downsample = downsample
         self.num_scores = num_scores
         
         # Load Transformer
@@ -82,8 +84,8 @@ class MultiScoreInferencer:
         pose_raw = np.array(pose_raw_list, dtype=np.float32) # [T, 17, 3]
         T = pose_raw.shape[0]
         
-        if T < self.window:
-            return {"error": f"Video too short ({T} frames), need at least {self.window}"}
+        if T < self.window * self.downsample:
+            return {"error": f"Video too short ({T} frames), need at least {self.window * self.downsample}"}
 
         # 2. Preprocess
         pose_norm, mask, meta = preprocess_one(
@@ -95,15 +97,27 @@ class MultiScoreInferencer:
         ) # [T, 17, 2]
 
         # 3. Build Windows
+        # We need raw_window frames to produce one window of size self.window after downsampling
+        raw_window = self.window * self.downsample
         stride = 16 # inference stride
-        starts = list(range(0, T - self.window + 1, stride))
+        
+        starts = list(range(0, T - raw_window + 1, stride))
         if not starts:
              return {"error": "No windows extracted"}
 
         windows = []
         for s in starts:
-            windows.append(pose_norm[s : s + self.window])
+            # Slice with step=downsample
+            # pose_norm[s : s+raw_window : downsample] -> [window, 17, 2]
+            win = pose_norm[s : s + raw_window : self.downsample]
+            if win.shape[0] != self.window:
+                # Should not happen if math is right, but safety check
+                continue
+            windows.append(win)
         
+        if not windows:
+            return {"error": "No valid windows extracted"}
+            
         X = np.stack(windows).astype(np.float32) # [N_win, W, 17, 2]
         X_tensor = torch.from_numpy(X).to(self.device)
 

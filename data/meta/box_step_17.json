@@ -1,0 +1,9 @@
+{
+  "video": "box_step_17.mp4",
+  "fps": 30.0,
+  "width": 720,
+  "height": 1154,
+  "frame_count": 216,
+  "joints": 17,
+  "format": "x,y,conf"
+}
